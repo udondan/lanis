@@ -30,7 +30,7 @@ requires-python = ">=3.11"
 dependencies = [
     "mcp[cli]==2.3.0",
     # Dependencies of the vendored LanisAPI (src/pylanis/lanisapi/).
-    "httpx==0.28.1",
+    "httpx==0.29.0",
     "pycryptodomex==3.24.2",
     "selectolax==1.0.2",
 ]
