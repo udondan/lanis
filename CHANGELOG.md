@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/udondan/lanis/compare/v1.3.0...v1.3.1) (2026-11-29)
+
+
+### Dependencies
+
+* **deps:** update dependency httpx to v0.29.0 ([#122](https://github.com/udondan/lanis/issues/122)) ([6427518](https://github.com/udondan/lanis/commit/6427518f99057bb8254e5f5f3501a597042e157b))
+
 ## [1.3.0](https://github.com/udondan/lanis/compare/v1.2.0...v1.3.0) (2026-11-27)
 
 
