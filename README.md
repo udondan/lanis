@@ -321,6 +321,12 @@ Prüfe die Zugangsdaten (beim MCP-Server die Umgebungsvariablen in der Client-Ko
 
 ---
 
+## Sicherheit und Mitwirken
+
+Sicherheitslücken bitte nicht in einem öffentlichen Issue melden, sondern wie in [SECURITY.md](https://github.com/udondan/lanis/blob/main/SECURITY.md) beschrieben. Wie du lanis lokal einrichtest, testest und Änderungen einreichst, steht in [CONTRIBUTING.md](https://github.com/udondan/lanis/blob/main/CONTRIBUTING.md) (beide auf Englisch).
+
+---
+
 ## Lizenz
 
 lanis steht unter der [MIT-Lizenz](LICENSE).
