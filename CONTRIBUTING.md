@@ -126,6 +126,10 @@ not use them. `test_substitution_plan` skips on weekends.
 - On pull requests, the `changes` job of `ci.yml` (`dorny/paths-filter`) decides whether lint,
   the tests and the Docker job run. When the code, the tests or the image start to depend on
   another file, add it to that filter, or the tests silently skip.
+- CodeQL (`.github/workflows/codeql.yml`) runs from `ci.yml`, one analysis per language, each
+  only when its `codeql-<language>` filter matches. The `required` job covers it: a skipped
+  analysis passes, and an analysis fails on an alert of severity `error` or of security
+  severity high or above.
 
 ## Documentation
 
