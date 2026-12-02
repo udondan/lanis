@@ -97,7 +97,7 @@ heavy load on the server.
 
 CI runs the live tests on every run with one shared account. Many logins at once look
 suspicious, so `udondan/boarding-gate` lets only one run at a time take its turn, and every job
-of `ci.yml` waits for it. Pull requests from forks get no secrets: they skip the wait and the
+of `test.yml` waits for it. Pull requests from forks get no secrets: they skip the wait and the
 live tests.
 
 The Vertretungsplan and Nachrichten apps are tested only offline, because the test school does
@@ -123,10 +123,10 @@ not use them. `test_substitution_plan` skips on weekends.
   stdio MCP transport. Log with `logging.getLogger(__name__)`.
 - `src/pylanis/lanisapi/` is based on LanisAPI 0.4.1 (MIT, Dacjan Gapinski). Keep
   `src/pylanis/lanisapi/LICENSE` and its entry in `license-files` in `pyproject.toml`.
-- On pull requests, the `changes` job of `ci.yml` (`dorny/paths-filter`) decides whether lint,
+- On pull requests, the `changes` job of `test.yml` (`dorny/paths-filter`) decides whether lint,
   the tests and the Docker job run. When the code, the tests or the image start to depend on
   another file, add it to that filter, or the tests silently skip.
-- CodeQL (`.github/workflows/codeql.yml`) runs from `ci.yml`, one analysis per language, each
+- CodeQL (`.github/workflows/codeql.yml`) runs from `test.yml`, one analysis per language, each
   only when its `codeql-<language>` filter matches. The `required` job covers it: a skipped
   analysis passes, and an analysis fails on an alert of severity `error` or of security
   severity high or above.

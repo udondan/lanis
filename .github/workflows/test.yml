@@ -1,4 +1,4 @@
-name: CI
+name: Test
 
 on:
   pull_request:
@@ -79,7 +79,7 @@ jobs:
               - .dockerignore
               - docker-mcp.yml
               - codecov.yml
-              - .github/workflows/ci.yml
+              - .github/workflows/test.yml
 
   lint:
     name: Lint
