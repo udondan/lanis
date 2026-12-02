@@ -4,7 +4,7 @@
 [![Docker](https://img.shields.io/docker/v/udondan/lanis?sort=semver&label=docker)](https://hub.docker.com/r/udondan/lanis)
 [![Python](https://img.shields.io/pypi/pyversions/pylanis)](https://pypi.org/project/pylanis/)
 [![udondan/lanis MCP server](https://glama.ai/mcp/servers/udondan/lanis/badges/score.svg)](https://glama.ai/mcp/servers/udondan/lanis)
-[![CI](https://github.com/udondan/lanis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/udondan/lanis/actions/workflows/ci.yml)
+[![Test](https://github.com/udondan/lanis/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/udondan/lanis/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/udondan/lanis/graph/badge.svg)](https://codecov.io/gh/udondan/lanis)
 [![Maintainability](https://qlty.sh/gh/udondan/projects/lanis/maintainability.svg)](https://qlty.sh/gh/udondan/projects/lanis)
 [![License](https://img.shields.io/github/license/udondan/lanis)](https://github.com/udondan/lanis/blob/main/LICENSE)
