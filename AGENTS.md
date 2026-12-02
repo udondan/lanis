@@ -1,8 +1,8 @@
 # AGENTS.md
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) first: its rules for setup, tests and commits apply to agents too.
+Instructions for coding agents. `CLAUDE.md` is a symlink to this file.
 
-@CONTRIBUTING.md
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change anything: its rules for setup, tests and commits apply to agents too.
 
 This package gives access to the German school portal "Schulportal Hessen (Lanis)" in three ways:
 a Python SDK (`from pylanis import Lanis`), a command line tool (`lanis`) and an MCP
