@@ -118,7 +118,8 @@ not use them. `test_substitution_plan` skips on weekends.
 - MCP tools only read. Their parameters are top-level arguments, each with a
   `Field(description=...)`. The docstring says when to use the tool rather than a sibling, names
   the fields of the result and quotes the exact empty and error messages.
-- Error strings start with `Error: `. The CLI prints them to stderr and exits with code 1.
+- Error strings start with `Error:` and a space. The CLI prints them to stderr and
+  exits with code 1.
 - The library never writes to the working directory and never prints: stdout belongs to the
   stdio MCP transport. Log with `logging.getLogger(__name__)`.
 - `src/pylanis/lanisapi/` is based on LanisAPI 0.4.1 (MIT, Dacjan Gapinski). Keep

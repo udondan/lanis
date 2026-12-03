@@ -2,7 +2,8 @@
 
 Instructions for coding agents. `CLAUDE.md` is a symlink to this file.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change anything: its rules for setup, tests and commits apply to agents too.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change anything: its rules for
+setup, tests and commits apply to agents too.
 
 This package gives access to the German school portal "Schulportal Hessen (Lanis)" in three ways:
 a Python SDK (`from pylanis import Lanis`), a command line tool (`lanis`) and an MCP
@@ -67,9 +68,13 @@ be part of the public namespace (e.g., `from pylanis.lanisapi import School as _
 ### Naming Conventions
 
 - `snake_case` for all functions, variables, and module names
-- `PascalCase` for Pydantic models, Enum classes and annotated parameter types (e.g., `ResponseFormat`, `Format`)
-- Private helpers and module-level state: prefix with `_` (e.g., `_active`, `_handle_error`, `_to_str`)
-- MCP tool functions: `lanis_<action>` (e.g., `lanis_get_tasks`, `lanis_get_calendar`) — this is the **Python function name**; the MCP `name=` string omits the `lanis_` prefix (see below)
+- `PascalCase` for Pydantic models, Enum classes and annotated parameter types
+  (e.g., `ResponseFormat`, `Format`)
+- Private helpers and module-level state: prefix with `_` (e.g., `_active`,
+  `_handle_error`, `_to_str`)
+- MCP tool functions: `lanis_<action>` (e.g., `lanis_get_tasks`, `lanis_get_calendar`) —
+  this is the **Python function name**; the MCP `name=` string omits the `lanis_`
+  prefix (see below)
 - Constants: `UPPER_SNAKE_CASE` (e.g., `CHARACTER_LIMIT = 25_000`)
 
 ### MCP Tool Pattern
@@ -120,13 +125,15 @@ Glama scores them (Tool Definition Quality Score):
 - A `View` holds the JSON data, a markdown renderer and an optional empty-result message
 - MCP output goes through `truncate(view.render(fmt))`; CLI JSON prints `view.data` in full
 - Use `_to_str(value)` whenever accessing fields from lanisapi objects; never assume non-None
-- Markdown output uses `#`/`##`/`###` headings, `**Bold:**` labels, and `- ` list items
+- Markdown output uses `#`/`##`/`###` headings, `**Bold:**` labels, and list items
+  that start with a dash and a space
 - JSON output uses `to_json()` (`indent=2, ensure_ascii=False`)
 - Dates formatted as `YYYY-MM-DD`, datetimes as `YYYY-MM-DD HH:MM`
 
 ### Section Dividers
 
-Separate logical sections in `mcp.py` and `formatting.py` (one per tool or data type) with a divider comment:
+Separate logical sections in `mcp.py` and `formatting.py` (one per tool or data
+type) with a divider comment:
 
 ```python
 # ---------------------------------------------------------------------------
