@@ -10,9 +10,12 @@
 [![License](https://img.shields.io/github/license/udondan/lanis)](https://github.com/udondan/lanis/blob/main/LICENSE)
 
 > [!NOTE]
-> Inoffizielles Community-Projekt. Nicht mit dem Land Hessen oder dem Schulportal Hessen verbunden, nicht von ihnen unterstützt oder autorisiert.
+> Inoffizielles Community-Projekt. Nicht mit dem Land Hessen oder dem Schulportal
+> Hessen verbunden, nicht von ihnen unterstützt oder autorisiert.
 
-Zugriff auf das **[Schulportal Hessen (Lanis)](https://start.schulportal.hessen.de/)** aus Python, aus dem Terminal und aus KI-Assistenten: Vertretungsplan, Stundenplan, Kalender, Hausaufgaben, Nachrichten, Dateien und mehr.
+Zugriff auf das **[Schulportal Hessen (Lanis)](https://start.schulportal.hessen.de/)**
+aus Python, aus dem Terminal und aus KI-Assistenten: Vertretungsplan, Stundenplan,
+Kalender, Hausaufgaben, Nachrichten, Dateien und mehr.
 
 lanis bietet drei gleichwertige Zugänge zu denselben Daten:
 
@@ -28,7 +31,8 @@ lanis liest nur. Es verändert keine Daten im Schulportal.
 
 ## Installation
 
-Das Paket `pylanis` braucht Python 3.11 oder neuer und wird auf [PyPI](https://pypi.org/project/pylanis/) veröffentlicht.
+Das Paket `pylanis` braucht Python 3.11 oder neuer und wird auf
+[PyPI](https://pypi.org/project/pylanis/) veröffentlicht.
 
 ```bash
 # Als Bibliothek in einem Projekt
@@ -41,7 +45,9 @@ uv tool install pylanis    # oder: pipx install pylanis
 uvx --from pylanis lanis schools
 ```
 
-Kommandozeile und MCP-Server gibt es auch als Docker-Image [`udondan/lanis`](https://hub.docker.com/r/udondan/lanis) (amd64 und arm64), ganz ohne Python:
+Kommandozeile und MCP-Server gibt es auch als Docker-Image
+[`udondan/lanis`](https://hub.docker.com/r/udondan/lanis) (amd64 und arm64), ganz
+ohne Python:
 
 ```bash
 docker run --rm udondan/lanis schools
@@ -49,7 +55,8 @@ docker run --rm udondan/lanis schools
 
 Das Image führt den Befehl `lanis` aus. Ohne Argument startet es den MCP-Server.
 
-Die Images sind mit [cosign](https://github.com/sigstore/cosign) signiert. So prüfst du, dass ein Image vom Release-Workflow dieses Repositorys stammt:
+Die Images sind mit [cosign](https://github.com/sigstore/cosign) signiert. So prüfst
+du, dass ein Image vom Release-Workflow dieses Repositorys stammt:
 
 ```bash
 cosign verify udondan/lanis:latest \
@@ -61,13 +68,16 @@ cosign verify udondan/lanis:latest \
 
 ## Anmeldung
 
-Du brauchst einen Lanis-Account und die Schul-ID deiner Schule. Die Schul-ID findest du ohne Anmeldung:
+Du brauchst einen Lanis-Account und die Schul-ID deiner Schule. Die Schul-ID findest
+du ohne Anmeldung:
 
 ```bash
 uvx --from pylanis lanis --format markdown schools | grep -i "musterstadt"
 ```
 
-Es gibt drei Arten, sich anzumelden. Das SDK nimmt die Zugangsdaten als Parameter, Kommandozeile und MCP-Server lesen sie aus Umgebungsvariablen (`Lanis.from_env()` im SDK ebenso).
+Es gibt drei Arten, sich anzumelden. Das SDK nimmt die Zugangsdaten als Parameter,
+Kommandozeile und MCP-Server lesen sie aus Umgebungsvariablen (`Lanis.from_env()` im
+SDK ebenso).
 
 | Art                                 | Umgebungsvariablen                                                           | SDK-Parameter                                        |
 | ----------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- |
@@ -75,9 +85,13 @@ Es gibt drei Arten, sich anzumelden. Das SDK nimmt die Zugangsdaten als Paramete
 | Schule nach Name & Stadt            | `LANIS_SCHOOL_NAME`, `LANIS_SCHOOL_CITY`, `LANIS_USERNAME`, `LANIS_PASSWORD` | `school_name`, `school_city`, `username`, `password` |
 | Session-Cookie (kein Passwort)      | `LANIS_SCHOOL_ID`, `LANIS_SESSION_ID`                                        | `school_id`, `session_id`                            |
 
-Mit Benutzername und Passwort meldet sich lanis automatisch neu an, wenn die Session abläuft. Ein Session-Cookie läuft irgendwann ab und muss dann ersetzt werden.
+Mit Benutzername und Passwort meldet sich lanis automatisch neu an, wenn die Session
+abläuft. Ein Session-Cookie läuft irgendwann ab und muss dann ersetzt werden.
 
-**Session speichern (optional):** Mit `LANIS_DATA_DIR` (SDK: `data_dir`) wird die Session in `session.json` in diesem Verzeichnis gespeichert, sodass nach einem Neustart keine neue Anmeldung nötig ist. Die Datei ist nur für dich lesbar. Ohne diese Einstellung bleibt die Session nur im Speicher.
+**Session speichern (optional):** Mit `LANIS_DATA_DIR` (SDK: `data_dir`) wird die
+Session in `session.json` in diesem Verzeichnis gespeichert, sodass nach einem
+Neustart keine neue Anmeldung nötig ist. Die Datei ist nur für dich lesbar. Ohne
+diese Einstellung bleibt die Session nur im Speicher.
 
 ---
 
@@ -103,7 +117,10 @@ Alle drei Zugänge bieten dieselben Daten:
 
 Hinweise:
 
-- Mit `include_responsible=True` (SDK), `--responsible` (Kommandozeile) bzw. `include_responsible` (MCP) enthalten Kalendertermine die verantwortliche Person. Dafür ist pro Termin eine zusätzliche Anfrage nötig, das kann bei vielen Terminen dauern.
+- Mit `include_responsible=True` (SDK), `--responsible` (Kommandozeile) bzw.
+  `include_responsible` (MCP) enthalten Kalendertermine die verantwortliche Person.
+  Dafür ist pro Termin eine zusätzliche Anfrage nötig, das kann bei vielen Terminen
+  dauern.
 - `number=-1` lädt alle Nachrichten und belastet den Lanis-Server stark. Bitte sparsam verwenden.
 
 ---
@@ -128,16 +145,20 @@ for sub in plan.substitutions:
 events = lanis.get_calendar(date(2026, 11, 1), date(2026, 11, 30))
 ```
 
-- Die Methoden geben Dataclasses zurück (`Task`, `SubstitutionPlan`, `CalendarEvent`, `Timetable` usw.), Datumswerte als `date`/`datetime`.
+- Die Methoden geben Dataclasses zurück (`Task`, `SubstitutionPlan`, `CalendarEvent`,
+  `Timetable` usw.), Datumswerte als `date`/`datetime`.
 - Die Anmeldung passiert beim ersten Aufruf, der sie braucht. `Lanis.get_schools()` braucht keine.
 - Jede `Lanis`-Instanz hat ihre eigene Session, mehrere Konten in einem Prozess sind möglich.
 
 Fehler:
 
 - `ConfigurationError`: Die übergebenen Zugangsdaten sind unvollständig.
-- `SessionExpiredError`: Die Session ist abgelaufen (nur bei Anmeldung per Session-Cookie) und wurde zurückgesetzt.
+- `SessionExpiredError`: Die Session ist abgelaufen (nur bei Anmeldung per
+  Session-Cookie) und wurde zurückgesetzt.
 
-**Abhängigkeiten:** pylanis legt seine Abhängigkeiten auf exakte Versionen fest, damit Kommandozeile und MCP-Server nur mit getesteten Versionen laufen. Braucht dein Projekt eine andere Version, z. B. von `httpx`, kannst du die Vorgabe mit uv überschreiben:
+**Abhängigkeiten:** pylanis legt seine Abhängigkeiten auf exakte Versionen fest, damit
+Kommandozeile und MCP-Server nur mit getesteten Versionen laufen. Braucht dein Projekt
+eine andere Version, z. B. von `httpx`, kannst du die Vorgabe mit uv überschreiben:
 
 ```toml
 # pyproject.toml deines Projekts
@@ -162,7 +183,9 @@ lanis calendar --start 2026-11-01 --end 2026-11-30
 lanis timetable | jq '.entries[] | select(.day == "Montag")'
 ```
 
-Alle Befehle stehen in der Tabelle [Verfügbare Daten](#verfügbare-daten). `lanis --help` und `lanis <befehl> --help` zeigen alle Optionen. Fehler werden als `Error: …` auf stderr ausgegeben, der Befehl endet dann mit Exit-Code 1.
+Alle Befehle stehen in der Tabelle [Verfügbare Daten](#verfügbare-daten). `lanis --help`
+und `lanis <befehl> --help` zeigen alle Optionen. Fehler werden als `Error: …` auf
+stderr ausgegeben, der Befehl endet dann mit Exit-Code 1.
 
 ### Mit Docker
 
@@ -172,7 +195,9 @@ Alle Befehle stehen in der Tabelle [Verfügbare Daten](#verfügbare-daten). `lan
 docker run --rm -e LANIS_SCHOOL_ID -e LANIS_USERNAME -e LANIS_PASSWORD udondan/lanis substitutions
 ```
 
-Damit nicht jeder Aufruf eine neue Anmeldung braucht, speichert ein Volume die Session (siehe [Anmeldung](#anmeldung)). Als Alias verhält sich das Image dann wie ein installiertes `lanis`:
+Damit nicht jeder Aufruf eine neue Anmeldung braucht, speichert ein Volume die Session
+(siehe [Anmeldung](#anmeldung)). Als Alias verhält sich das Image dann wie ein
+installiertes `lanis`:
 
 ```bash
 alias lanis='docker run --rm -e LANIS_SCHOOL_ID -e LANIS_USERNAME -e LANIS_PASSWORD -e LANIS_DATA_DIR=/data -v lanis-data:/data udondan/lanis'
@@ -184,14 +209,17 @@ lanis --format markdown tasks
 
 ## MCP-Server
 
-`lanis mcp` startet einen [MCP-Server](https://modelcontextprotocol.io/) über stdio. Damit kann ein KI-Assistent die Daten abfragen, und du fragst einfach:
+`lanis mcp` startet einen [MCP-Server](https://modelcontextprotocol.io/) über stdio.
+Damit kann ein KI-Assistent die Daten abfragen, und du fragst einfach:
 
 - „Was steht heute im Vertretungsplan?"
 - „Welche Hausaufgaben habe ich diese Woche?"
 - „Zeig mir alle Termine im April."
 - „Habe ich ungelesene Nachrichten?"
 
-Der Server ist in der [MCP Registry](https://registry.modelcontextprotocol.io/) als `io.github.udondan/lanis` eingetragen. Clients, die die Registry nutzen, starten ihn mit `uvx pylanis mcp`.
+Der Server ist in der [MCP Registry](https://registry.modelcontextprotocol.io/) als
+`io.github.udondan/lanis` eingetragen. Clients, die die Registry nutzen, starten ihn
+mit `uvx pylanis mcp`.
 
 <!-- mcp-name: io.github.udondan/lanis -->
 
@@ -222,7 +250,8 @@ Füge einen Eintrag unter `mcpServers` hinzu. Die Umgebungsvariablen entsprechen
 
 Nach dem Speichern Claude Desktop neu starten.
 
-Mit Docker statt `uvx` sieht der Eintrag so aus. `-e NAME` ohne Wert reicht die Variable aus `env` an den Container weiter:
+Mit Docker statt `uvx` sieht der Eintrag so aus. `-e NAME` ohne Wert reicht die
+Variable aus `env` an den Container weiter:
 
 ```json
 {
@@ -253,11 +282,17 @@ Mit Docker statt `uvx` sieht der Eintrag so aus. `-e NAME` ohne Wert reicht die 
 
 ### Docker MCP Toolkit
 
-Mit dem [Docker MCP Toolkit](https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/) von Docker Desktop läuft der Server als Container hinter dem MCP Gateway. Der Gateway startet den Container bei Bedarf und reicht die Tools an die verbundenen Clients weiter. Die Zugangsdaten liegen dabei als Secrets in Docker Desktop statt im Klartext in der Client-Konfiguration.
+Mit dem [Docker MCP Toolkit](https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/)
+von Docker Desktop läuft der Server als Container hinter dem MCP Gateway. Der Gateway
+startet den Container bei Bedarf und reicht die Tools an die verbundenen Clients
+weiter. Die Zugangsdaten liegen dabei als Secrets in Docker Desktop statt im Klartext
+in der Client-Konfiguration.
 
 Voraussetzung: Docker Desktop mit aktiviertem MCP Toolkit.
 
-1. Die Server-Definition [`docker-mcp.yml`](docker-mcp.yml) herunterladen und zu einem Toolkit-Profil hinzufügen. Das Toolkit liest solche Dateien nur aus seinem Katalog-Verzeichnis:
+1. Die Server-Definition [`docker-mcp.yml`](docker-mcp.yml) herunterladen und zu einem
+   Toolkit-Profil hinzufügen. Das Toolkit liest solche Dateien nur aus seinem
+   Katalog-Verzeichnis:
 
    ```bash
    mkdir -p ~/.docker/mcp/catalogs
@@ -269,7 +304,8 @@ Voraussetzung: Docker Desktop mit aktiviertem MCP Toolkit.
    docker mcp profile server add default --server "file://$HOME/.docker/mcp/catalogs/lanis.yml"
    ```
 
-   Das Profil hält das Image auf dem Stand, den es beim Hinzufügen hatte. Für ein Update `profile server add` erneut ausführen.
+   Das Profil hält das Image auf dem Stand, den es beim Hinzufügen hatte. Für ein
+   Update `profile server add` erneut ausführen.
 
 2. Zugangsdaten als Secrets hinterlegen (siehe [Anmeldung](#anmeldung)):
 
@@ -285,15 +321,21 @@ Voraussetzung: Docker Desktop mit aktiviertem MCP Toolkit.
    docker mcp client connect claude-desktop --profile lanis
    ```
 
-   Weitere Clients wie `claude-code`, `cursor` oder `vscode` zeigt `docker mcp client connect --help`. Alternativ geht das in Docker Desktop unter _MCP Toolkit_.
+   Weitere Clients wie `claude-code`, `cursor` oder `vscode` zeigt `docker mcp client
+   connect --help`. Alternativ geht das in Docker Desktop unter _MCP Toolkit_.
 
-`docker mcp gateway run --profile lanis --dry-run --verbose` prüft die Einrichtung, ohne einen Client zu starten. Am Ende sollte `lanis: (15 tools)` stehen.
+`docker mcp gateway run --profile lanis --dry-run --verbose` prüft die Einrichtung,
+ohne einen Client zu starten. Am Ende sollte `lanis: (15 tools)` stehen.
 
 ### Ausgabe
 
-Die meisten Tools haben einen Parameter `response_format`: `markdown` (Standard, für Menschen lesbar) oder `json` (maschinenlesbar). Du kannst das Format einfach in deiner Frage angeben, z. B. „Zeig mir den Vertretungsplan als JSON."
+Die meisten Tools haben einen Parameter `response_format`: `markdown` (Standard, für
+Menschen lesbar) oder `json` (maschinenlesbar). Du kannst das Format einfach in deiner
+Frage angeben, z. B. „Zeig mir den Vertretungsplan als JSON."
 
-Antworten sind auf **25.000 Zeichen** begrenzt. Längere Ergebnisse werden gekürzt und mit einem Hinweis versehen. Grenze die Abfrage dann ein, z. B. mit einem kürzeren Zeitraum im Kalender.
+Antworten sind auf **25.000 Zeichen** begrenzt. Längere Ergebnisse werden gekürzt und
+mit einem Hinweis versehen. Grenze die Abfrage dann ein, z. B. mit einem kürzeren
+Zeitraum im Kalender.
 
 ---
 
@@ -301,15 +343,20 @@ Antworten sind auf **25.000 Zeichen** begrenzt. Längere Ergebnisse werden gekü
 
 ### Session abgelaufen
 
-Betrifft nur die Anmeldung per Session-Cookie, mit Benutzername und Passwort meldet sich lanis selbst neu an. Einen neuen Session-Cookie eintragen oder auf Benutzername und Passwort wechseln.
+Betrifft nur die Anmeldung per Session-Cookie, mit Benutzername und Passwort meldet
+sich lanis selbst neu an. Einen neuen Session-Cookie eintragen oder auf Benutzername
+und Passwort wechseln.
 
 ### App an der Schule nicht verfügbar
 
-Nicht alle Schulen haben alle Lanis-Module aktiviert. `lanis available-apps` (bzw. `get_available_apps`) zeigt, welche der unterstützten Apps freigeschaltet sind.
+Nicht alle Schulen haben alle Lanis-Module aktiviert. `lanis available-apps` (bzw.
+`get_available_apps`) zeigt, welche der unterstützten Apps freigeschaltet sind.
 
 ### Kein Vertretungsplan
 
-Den Vertretungsplan gibt es nur an Schultagen, nicht an Wochenenden und Feiertagen. Manche Schulen zeigen die App „Vertretungsplan" an, nutzen sie aber nicht. Dann meldet lanis, dass keine Vertretungsdaten vorliegen.
+Den Vertretungsplan gibt es nur an Schultagen, nicht an Wochenenden und Feiertagen.
+Manche Schulen zeigen die App „Vertretungsplan" an, nutzen sie aber nicht. Dann meldet
+lanis, dass keine Vertretungsdaten vorliegen.
 
 ### Keine Termine gefunden
 
@@ -317,13 +364,19 @@ Prüfe den Zeitraum. `start` und `end` müssen im Format `JJJJ-MM-TT` angegeben 
 
 ### Verbindungsfehler
 
-Prüfe die Zugangsdaten (beim MCP-Server die Umgebungsvariablen in der Client-Konfiguration bzw. die Secrets im Docker MCP Toolkit) und ob du Zugang zum Schulportal Hessen hast (ggf. VPN oder Schulnetzwerk erforderlich).
+Prüfe die Zugangsdaten (beim MCP-Server die Umgebungsvariablen in der
+Client-Konfiguration bzw. die Secrets im Docker MCP Toolkit) und ob du Zugang zum
+Schulportal Hessen hast (ggf. VPN oder Schulnetzwerk erforderlich).
 
 ---
 
 ## Sicherheit und Mitwirken
 
-Sicherheitslücken bitte nicht in einem öffentlichen Issue melden, sondern wie in [SECURITY.md](https://github.com/udondan/lanis/blob/main/SECURITY.md) beschrieben. Wie du lanis lokal einrichtest, testest und Änderungen einreichst, steht in [CONTRIBUTING.md](https://github.com/udondan/lanis/blob/main/CONTRIBUTING.md) (beide auf Englisch).
+Sicherheitslücken bitte nicht in einem öffentlichen Issue melden, sondern wie in
+[SECURITY.md](https://github.com/udondan/lanis/blob/main/SECURITY.md) beschrieben. Wie
+du lanis lokal einrichtest, testest und Änderungen einreichst, steht in
+[CONTRIBUTING.md](https://github.com/udondan/lanis/blob/main/CONTRIBUTING.md) (beide
+auf Englisch).
 
 ---
 
@@ -331,10 +384,19 @@ Sicherheitslücken bitte nicht in einem öffentlichen Issue melden, sondern wie 
 
 lanis steht unter der [MIT-Lizenz](LICENSE).
 
-Der Ordner [`src/pylanis/lanisapi/`](src/pylanis/lanisapi/) basiert auf [LanisAPI](https://github.com/lanis-mobile/LanisAPI) 0.4.1 von Dacjan Gapinski. Das Projekt wird nicht mehr weiterentwickelt; der Code wurde überarbeitet und wird hier gepflegt. LanisAPI steht ebenfalls unter der MIT-Lizenz, siehe [`src/pylanis/lanisapi/LICENSE`](src/pylanis/lanisapi/LICENSE).
+Der Ordner [`src/pylanis/lanisapi/`](src/pylanis/lanisapi/) basiert auf
+[LanisAPI](https://github.com/lanis-mobile/LanisAPI) 0.4.1 von Dacjan Gapinski. Das
+Projekt wird nicht mehr weiterentwickelt; der Code wurde überarbeitet und wird hier
+gepflegt. LanisAPI steht ebenfalls unter der MIT-Lizenz, siehe
+[`src/pylanis/lanisapi/LICENSE`](src/pylanis/lanisapi/LICENSE).
 
 ---
 
 ## Disclaimer
 
-Dieses Projekt ist ein inoffizielles, unabhängiges Open-Source-Projekt und steht in keiner Verbindung zum Land Hessen oder zum Hessischen Ministerium für Kultus, Bildung und Chancen. Schulportal Hessen und LANIS sind Angebote des Landes Hessen. Die Namen werden ausschließlich zur Beschreibung der Kompatibilität verwendet. Die Nutzung erfolgt auf eigenes Risiko und unter Beachtung der Nutzungsbedingungen des Schulportals Hessen.
+Dieses Projekt ist ein inoffizielles, unabhängiges Open-Source-Projekt und steht in
+keiner Verbindung zum Land Hessen oder zum Hessischen Ministerium für Kultus, Bildung
+und Chancen. Schulportal Hessen und LANIS sind Angebote des Landes Hessen. Die Namen
+werden ausschließlich zur Beschreibung der Kompatibilität verwendet. Die Nutzung
+erfolgt auf eigenes Risiko und unter Beachtung der Nutzungsbedingungen des
+Schulportals Hessen.
