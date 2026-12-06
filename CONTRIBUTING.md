@@ -11,6 +11,25 @@ mise run setup     # uv sync: .venv with the locked dependencies, including the 
 
 Without mise, `uv sync` with [uv](https://docs.astral.sh/uv/) does the same.
 
+For the git hooks you also need [qlty](https://docs.qlty.sh/cli/quickstart) and
+[jq](https://jqlang.org/download/). Install the hooks once, before your first commit:
+
+```sh
+mise run hooks
+```
+
+This links every script of `.githooks/` into the hooks directory shared by all worktrees. The
+`pre-commit` hook runs the fast checks of CI and aborts the commit if one fails:
+
+- `ruff check src/ tests/` and `tdqs lint` of the MCP tool descriptions (the lint job)
+- `qlty check --all`, and a block if the branch adds a code smell compared to `origin/main`
+  (the qlty job)
+- `actionlint` and `zizmor --offline`, only when the commit changes `.github/` or `mise.toml`
+  (the actions job; CI's zizmor also runs its online audits)
+
+It does not run the tests, Docker builds or anything that needs network or secrets. Never skip
+the hooks with `--no-verify`.
+
 Dependencies in `pyproject.toml` use exact versions (`==`). After changing them, run `uv lock`
 and commit `uv.lock`. CI runs `uv sync --locked`, which fails if the lock file is out of date.
 
