@@ -18,7 +18,8 @@ For the git hooks you also need [qlty](https://docs.qlty.sh/cli/quickstart) and
 mise run hooks
 ```
 
-This links every script of `.githooks/` into the hooks directory shared by all worktrees. The
+This links every script of `.githooks/` into the hooks directory shared by all worktrees. Run it
+again in the main checkout after a hook was added. The
 `pre-commit` hook runs the fast checks of CI and aborts the commit if one fails:
 
 - `ruff check src/ tests/` and `tdqs lint` of the MCP tool descriptions (the lint job)
