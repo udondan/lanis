@@ -26,8 +26,12 @@ if [ ! -d .venv ]; then
 fi
 
 # Like the lint job: ruff, then the tool descriptions of the MCP server.
-uv run ruff check src/ tests/
-tdqs lint --command 'uv run lanis mcp' --server-name lanis --fail-on warning >/dev/null
+uv run --no-sync ruff check src/ tests/
+# The report is only shown when the lint fails.
+if ! tdqs_report=$(tdqs lint --command 'uv run --no-sync lanis mcp' --server-name lanis --fail-on warning 2>&1); then
+    echo "$tdqs_report" >&2
+    exit 1
+fi
 
 # Like the qlty job.
 qlty check --all
