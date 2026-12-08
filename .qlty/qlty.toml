@@ -90,6 +90,17 @@ name = "yamllint"
 [[plugin]]
 name = "markdownlint"
 
+# The shell scripts: .githooks/pre-commit and .github/scripts/*.sh.
+[[plugin]]
+name = "shellcheck"
+
+[[plugin]]
+name = "shfmt"
+
+# qlty doesn't detect the git hooks by their shebang, so list them by path.
+[file_types.shell]
+globs = ["*.sh", "*.bash", ".githooks/*"]
+
 # Lint only: ruff formatting isn't used in this repo, and the lint rule set is
 # the minimal one pinned in pyproject.toml (select = ["E4", "E7", "E9", "F"]),
 # which qlty reuses. CI already runs `uv run ruff check src/ tests/`.
