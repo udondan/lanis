@@ -15,12 +15,6 @@
       "matchDepNames": ["uv", "ghcr.io/astral-sh/uv"]
     },
     {
-      "description": "ghcr.io gives the uv image no release timestamp. With the default timestamp-required, the minimum release age keeps its update pending forever, while the uv of mise.toml moves on alone. The age gate does not apply to this image.",
-      "matchDatasources": ["docker"],
-      "matchDepNames": ["ghcr.io/astral-sh/uv"],
-      "minimumReleaseAgeBehaviour": "timestamp-optional"
-    },
-    {
       "description": "The final stage base image ships in the Docker image.",
       "matchManagers": ["dockerfile"],
       "matchDepTypes": ["final"],
