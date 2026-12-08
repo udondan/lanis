@@ -9,11 +9,16 @@
       "matchDepNames": ["python"]
     },
     {
-      "description": "uv in mise.toml and the uv image in the Dockerfile have the same version. ghcr.io gives the image no release timestamp, so with a minimum release age its update stays pending forever and mise's uv moves on alone. Both are released together, so the group skips the wait.",
+      "description": "uv in mise.toml and the uv image in the Dockerfile have the same version.",
       "groupName": "uv",
       "matchManagers": ["mise", "dockerfile"],
-      "matchDepNames": ["uv", "ghcr.io/astral-sh/uv"],
-      "minimumReleaseAge": "0 days"
+      "matchDepNames": ["uv", "ghcr.io/astral-sh/uv"]
+    },
+    {
+      "description": "ghcr.io gives the uv image no release timestamp. With the default timestamp-required, the minimum release age keeps its update pending forever, while the uv of mise.toml moves on alone. The age gate does not apply to this image.",
+      "matchDatasources": ["docker"],
+      "matchDepNames": ["ghcr.io/astral-sh/uv"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
       "description": "The final stage base image ships in the Docker image.",
