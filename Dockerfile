@@ -1,5 +1,5 @@
 # Installs the wheel from dist/: run `uv build` (or `mise run build`) first.
-FROM python:3.15-alpine@sha256:5958ff510401d845cd39ae2c4a56503425026b4a9b344d86df5454918adbee79 AS builder
+FROM python:3.15-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
@@ -15,7 +15,7 @@ COPY dist/*.whl /tmp/
 RUN uv pip install --python /opt/venv/bin/python --no-deps /tmp/*.whl
 
 
-FROM python:3.15-alpine@sha256:5958ff510401d845cd39ae2c4a56503425026b4a9b344d86df5454918adbee79
+FROM python:3.15-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b
 
 LABEL com.docker.desktop.mcp="true"
 LABEL com.docker.desktop.mcp.name="lanis"
