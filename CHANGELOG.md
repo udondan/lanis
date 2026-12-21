@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.2](https://github.com/udondan/lanis/compare/v1.3.1...v1.3.2) (2026-12-21)
+
+
+### Dependencies
+
+* **deps:** update python:3.15-alpine docker digest to 13776e2 ([#178](https://github.com/udondan/lanis/issues/178)) ([149466e](https://github.com/udondan/lanis/commit/149466e64a2c97addb0eedb17f2f5ac7c8fb81df))
+
 ## [1.3.1](https://github.com/udondan/lanis/compare/v1.3.0...v1.3.1) (2026-11-29)
 
 
