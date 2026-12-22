@@ -28,7 +28,7 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "mcp[cli]==2.3.0",
+    "mcp[cli]==2.4.0",
     # Dependencies of the vendored LanisAPI (src/pylanis/lanisapi/).
     "httpx==0.29.0",
     "pycryptodomex==3.24.2",
