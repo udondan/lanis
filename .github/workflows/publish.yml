@@ -1,22 +1,62 @@
 ---
 name: Publish
 
+# Started by every published release. A run can also be started by hand for
+# an existing release tag (input "tag"), with the workflow of main: it
+# finishes a release whose run failed. Every job skips what is published
+# already: the package on PyPI, the image on Docker Hub and the version in
+# the MCP Registry. A run for a release that is complete only sets the
+# Docker Hub description again.
+
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the release to publish again, e.g. v1.2.3
+        required: true
+        type: string
   release:
     types: [published]
 
 permissions: {}
 
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
 jobs:
+  # Checks that the tag of the run belongs to a published release before
+  # anything is published.
+  tag:
+    name: Release tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ ! $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::$TAG is not a release tag."
+            exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent
+          if [[ $(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft) != false ]]; then
+            echo "::error::$TAG has no published release."
+            exit 1
+          fi
+
   build:
     name: Build
+    needs: tag
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
 
       # uv from mise.toml. uv installs the Python version from .python-version.
@@ -54,7 +94,11 @@ jobs:
           name: dist
           path: dist/
 
+      # Files on PyPI can't be replaced. A run for a version that is there
+      # already uploads nothing.
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          skip-existing: true
 
   # Docker Hub has no OIDC for personal accounts, so this uses an access
   # token, stored only in the environment `docker-hub`.
@@ -71,6 +115,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
 
       # The image installs the wheel built and tested above.
@@ -88,17 +133,35 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # Release tag v1.2.3 → 1.2.3, 1.2, 1 and latest.
+      # Version tags on Docker Hub are immutable. When a run is repeated after
+      # the push, the image is taken as it is and only signed again.
+      - name: Look for the image on Docker Hub
+        id: existing
+        run: |
+          if manifest=$(docker buildx imagetools inspect "udondan/lanis:${TAG#v}" --format '{{json .Manifest}}' 2>/dev/null); then
+            digest=$(jq -r .digest <<<"$manifest")
+            echo "::notice::udondan/lanis:${TAG#v} exists already ($digest), the push is skipped."
+            echo "digest=$digest" >>"$GITHUB_OUTPUT"
+          fi
+
+      # Release tag v1.2.3 → 1.2.3, 1.2, 1 and latest. The tags come from the
+      # release tag, not from the ref the workflow runs on, and the labels
+      # from the checkout of the tag.
       - id: meta
+        if: steps.existing.outputs.digest == ''
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
+          context: git
           images: udondan/lanis
+          flavor: latest=false
           tags: |
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            type=semver,pattern={{major}}
+            type=semver,pattern={{version}},value=${{ env.TAG }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ env.TAG }}
+            type=semver,pattern={{major}},value=${{ env.TAG }}
+            type=raw,value=latest
 
       - id: push
+        if: steps.existing.outputs.digest == ''
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
@@ -113,16 +176,42 @@ jobs:
       # and the public Sigstore log. Signing the digest covers all tags.
       - name: Sign the image
         env:
-          DIGEST: ${{ steps.push.outputs.digest }}
+          DIGEST: ${{ steps.existing.outputs.digest || steps.push.outputs.digest }}
         run: cosign sign --yes "udondan/lanis@${DIGEST}"
+
+  # The Docker Hub page has its own file: the README is in parts only useful
+  # on GitHub. Needs a token with the Read, Write, Delete scope.
+  docker-description:
+    name: Docker Hub description
+    needs: docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: docker-hub
+      url: https://hub.docker.com/r/udondan/lanis
+    permissions:
+      contents: read
+    steps:
+      # The page of the workflow's revision, not of the tag: a run started by
+      # hand for an older release sets the current page.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: udondan/lanis
+          short-description: "CLI und MCP-Server für das Schulportal Hessen (Lanis): Vertretungsplan, Kalender, Aufgaben"
+          readme-filepath: ./DOCKERHUB.md
 
   # Lists the release in the MCP Registry as io.github.udondan/lanis, once
   # the package is on PyPI: the registry checks that it exists there and that
-  # its README names the server. Only for releases, not for manual runs.
+  # its README names the server. A version that is listed already is skipped.
   mcp-registry:
     name: Publish to MCP Registry
     needs: publish
-    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -132,12 +221,29 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
+
+      - name: Look for the version in the MCP Registry
+        id: listed
+        run: |
+          name="$(jq -r .name server.json)"
+          url="https://registry.modelcontextprotocol.io/v0/servers/${name//\//%2F}/versions/${TAG#v}"
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$url")
+          case "$status" in
+            200)
+              echo "::notice::$name ${TAG#v} is listed already, publishing is skipped."
+              echo "listed=true" >>"$GITHUB_OUTPUT"
+              ;;
+            404) ;;
+            *)
+              echo "::error::The MCP Registry answered $status for $url"
+              exit 1
+              ;;
+          esac
 
       # release-please updates the versions in server.json with each release.
       - name: Check the version in server.json
-        env:
-          TAG: ${{ github.event.release.tag_name }}
         run: |
           version="${TAG#v}"
           for v in "$(jq -r .version server.json)" "$(jq -r '.packages[0].version' server.json)"; do
@@ -150,8 +256,7 @@ jobs:
       # PyPI can take minutes to serve a new release, and the registry rejects
       # a version it cannot find. Polls every 30 s, for at most 15 minutes.
       - name: Wait for the release on PyPI
-        env:
-          TAG: ${{ github.event.release.tag_name }}
+        if: steps.listed.outputs.listed != 'true'
         run: |
           set -euo pipefail
           version="${TAG#v}"
@@ -171,8 +276,10 @@ jobs:
           exit 1
 
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        if: steps.listed.outputs.listed != 'true'
 
       - name: Download and verify mcp-publisher
+        if: steps.listed.outputs.listed != 'true'
         run: |
           set -euo pipefail
           os="$(uname -s | tr '[:upper:]' '[:lower:]')"
@@ -190,5 +297,10 @@ jobs:
           tar xzf "$archive" mcp-publisher
           rm -f "$archive" "$archive.sigstore.json"
 
-      - run: ./mcp-publisher login github-oidc
-      - run: ./mcp-publisher publish
+      - name: Log in to the MCP Registry
+        if: steps.listed.outputs.listed != 'true'
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish to the MCP Registry
+        if: steps.listed.outputs.listed != 'true'
+        run: ./mcp-publisher publish

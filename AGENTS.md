@@ -163,3 +163,12 @@ type) with a divider comment:
   `LanisClient` then logs in again once (account auth only); the scraped pages in
   `client.py` go through `LanisClient.get_page()` to get the same behavior. When it still
   reaches `Lanis`, it becomes `SessionExpiredError`
+
+## Documentation
+
+- When a change touches what the docs describe, update every document that describes it in
+  the same change: README.md (in German), SECURITY.md, DOCKERHUB.md and `docker-mcp.yml` (see
+  CONTRIBUTING.md).
+- DOCKERHUB.md is the page on Docker Hub, set by the publish workflow on every release. Keep
+  its quick start, environment variables, commands, MCP tools and tags in step with the
+  README. Docker Hub takes at most 25,000 bytes, and every link must be an absolute URL.
