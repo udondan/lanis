@@ -24,7 +24,8 @@ env:
   TAG: ${{ inputs.tag || github.event.release.tag_name }}
 
 jobs:
-  # Checks the tag of a run started by hand before anything is published.
+  # Checks that the tag of the run belongs to a published release before
+  # anything is published.
   tag:
     name: Release tag
     runs-on: ubuntu-latest
@@ -41,6 +42,10 @@ jobs:
             exit 1
           fi
           gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent
+          if [[ $(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft) != false ]]; then
+            echo "::error::$TAG has no published release."
+            exit 1
+          fi
 
   build:
     name: Build

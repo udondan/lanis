@@ -60,7 +60,7 @@ du, dass ein Image vom Release-Workflow dieses Repositorys stammt:
 
 ```bash
 cosign verify udondan/lanis:latest \
-  --certificate-identity-regexp '^https://github\.com/udondan/(py)?lanis/\.github/workflows/publish\.yml@refs/(tags/v|heads/main$)' \
+  --certificate-identity-regexp '^https://github\.com/udondan/(py)?lanis/\.github/workflows/publish\.yml@refs/(tags/v[0-9]+\.[0-9]+\.[0-9]+|heads/main)$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
