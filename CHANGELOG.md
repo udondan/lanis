@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.3](https://github.com/udondan/lanis/compare/v1.3.2...v1.3.3) (2026-12-26)
+
+
+### Dependencies
+
+* **deps:** update dependency mcp to v2.4.1 ([#184](https://github.com/udondan/lanis/issues/184), [#186](https://github.com/udondan/lanis/issues/186)) ([670959d](https://github.com/udondan/lanis/commit/670959dd4de17b871f1b3f46c2ed0c94e5860232))
+
 ## [1.3.2](https://github.com/udondan/lanis/compare/v1.3.1...v1.3.2) (2026-12-21)
 
 
