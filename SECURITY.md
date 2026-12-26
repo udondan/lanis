@@ -37,8 +37,11 @@ by the release workflow, keyless through GitHub OIDC:
 
 ```sh
 cosign verify udondan/lanis:latest \
-  --certificate-identity-regexp '^https://github\.com/udondan/(py)?lanis/\.github/workflows/publish\.yml@refs/tags/v' \
+  --certificate-identity-regexp '^https://github\.com/udondan/(py)?lanis/\.github/workflows/publish\.yml@refs/(tags/v|heads/main$)' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
+
+A release is signed from its tag (`refs/tags/v…`). When a failed release is finished by a run
+started by hand on `main`, its signature names `refs/heads/main`.
 
 The PyPI package `pylanis` is uploaded with Trusted Publishing from the same workflow.

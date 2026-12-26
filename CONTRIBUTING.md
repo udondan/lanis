@@ -160,6 +160,13 @@ methods, CLI commands and MCP tools), the environment variables, the tool count 
 MCP Toolkit check and the error messages. `docker-mcp.yml` lists the secrets of the Docker MCP
 Toolkit.
 
+When a change touches what the docs describe, update every document that describes it in the
+same change: [README.md](README.md), [SECURITY.md](SECURITY.md), [DOCKERHUB.md](DOCKERHUB.md)
+and `docker-mcp.yml`. DOCKERHUB.md is the page of the image on Docker Hub (quick start,
+environment variables, commands and MCP tools, tags, signature), also in German. The publish
+workflow sets it on every release. Docker Hub takes at most 25,000 bytes, and every link must be
+an absolute URL.
+
 ## Commits
 
 Commit messages and pull request titles follow
@@ -181,4 +188,10 @@ release-please keeps a release pull request (`chore: release x.y.z`) open that b
 in `pyproject.toml`, `uv.lock` and `server.json` and updates `CHANGELOG.md`. Do not change these
 versions by hand. Every Monday the release pull request is set to auto-merge. Merging it creates
 the GitHub release, which starts `publish.yml`: it uploads the package to PyPI as `pylanis`,
-pushes and signs the Docker image `udondan/lanis` and lists the release in the MCP Registry.
+pushes and signs the Docker image `udondan/lanis`, sets its Docker Hub description from
+`DOCKERHUB.md` and lists the release in the MCP Registry.
+
+If a run fails, start `publish.yml` by hand on `main` with the tag of the release
+(`gh workflow run publish.yml --ref main -f tag=v1.2.3`): a re-run of the failed run uses the
+workflow of the tag and would repeat a fixed mistake. Every job skips what is published already,
+so a run for a complete release only sets the Docker Hub description again.
