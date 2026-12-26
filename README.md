@@ -290,9 +290,10 @@ in der Client-Konfiguration.
 
 Voraussetzung: Docker Desktop mit aktiviertem MCP Toolkit.
 
-1. Die Server-Definition [`docker-mcp.yml`](docker-mcp.yml) herunterladen und zu einem
-   Toolkit-Profil hinzufügen. Das Toolkit liest solche Dateien nur aus seinem
-   Katalog-Verzeichnis:
+1. Die Server-Definition
+   [`docker-mcp.yml`](https://github.com/udondan/lanis/blob/main/docker-mcp.yml)
+   herunterladen und zu einem Toolkit-Profil hinzufügen. Das Toolkit liest solche
+   Dateien nur aus seinem Katalog-Verzeichnis:
 
    ```bash
    mkdir -p ~/.docker/mcp/catalogs
@@ -382,13 +383,15 @@ auf Englisch).
 
 ## Lizenz
 
-lanis steht unter der [MIT-Lizenz](LICENSE).
+lanis steht unter der [MIT-Lizenz](https://github.com/udondan/lanis/blob/main/LICENSE).
 
-Der Ordner [`src/pylanis/lanisapi/`](src/pylanis/lanisapi/) basiert auf
+Der Ordner
+[`src/pylanis/lanisapi/`](https://github.com/udondan/lanis/tree/main/src/pylanis/lanisapi)
+basiert auf
 [LanisAPI](https://github.com/lanis-mobile/LanisAPI) 0.4.1 von Dacjan Gapinski. Das
 Projekt wird nicht mehr weiterentwickelt; der Code wurde überarbeitet und wird hier
 gepflegt. LanisAPI steht ebenfalls unter der MIT-Lizenz, siehe
-[`src/pylanis/lanisapi/LICENSE`](src/pylanis/lanisapi/LICENSE).
+[`src/pylanis/lanisapi/LICENSE`](https://github.com/udondan/lanis/blob/main/src/pylanis/lanisapi/LICENSE).
 
 ---
 
